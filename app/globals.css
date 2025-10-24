@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html {
+		min-height: 100%;
+		height: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 3em;
+  margin-right: 3em;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Show SVG background only on specific pages */
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.with-tree-background::before {
+  content: "";
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background-image: url('/tree.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  transform: rotate(180deg);
+  z-index: -1; /* sit behind the page content */
+  pointer-events: none; /* allow clicks through the background */
+}
+
+.main-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-div > div:not(.button-container) {
+  min-width: auto;
+  min-height: 200px;
+  padding: 15px;
+}
+
+.main-div h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+.main-div h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.main-div .main-login {
+  font-size: 1.25rem;
+  padding: 12px 24px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--foreground);
+  color: var(--background);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.login-div {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+
+  border: 2px solid white;
+  border-radius: 15px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.login-div h2 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.login-div label {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.login-div form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.login-div input, textarea, select {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-self: center;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 12px;
+  border: 2px solid white;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.login-div input:focus, .login-div textarea:focus, .login-div select:focus {
+  border-color: white;
+  box-shadow: 0 0 5px white;
+  background-color: rgb(48, 47, 47);
+}
+
+.button-container {
+  display: flex;
+  gap: 6rem;
+  justify-content: center;
+  margin-top: 10px;
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+.text-button, .tree-button {
+  background: black;
+  color: white;
+  width: 200px;
+  border: 1px solid white;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  padding: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.3s, text-shadow 0.3s;
+}
+
+/* Toggle and submit button styles */
+.toggle-button {
+  align-self: flex-start; /* left aligned */
+  background: white;     /* inverted colors compared to default */
+  color: black;
+  width: 40%;
+  border: 1px solid black;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  padding: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.3s, text-shadow 0.3s;
+}
+
+.toggle-button:hover {
+  background: rgba(0,0,0,0.9);
+  color: white;
+  box-shadow: 0 0 6px rgba(255,255,255,255.2);
+}
+
+
+
+.submit-button {
+  background: black;     /* inverted colors compared to default */
+  color: white;
+  width: 40%;
+  border: 1px solid white;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  padding: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.3s, text-shadow 0.3s;
+}
+
+.submit-button:hover {
+  background: rgba(255,255,255,0.9);
+  color: black;
+  box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+/* Error message styles */
+.error-message {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(255, 0, 0);
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+.error-content p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.error-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: rgb(220, 38, 38);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.error-close:hover {
+  opacity: 0.7;
+}
+
+/* Rich text editor styles */
+.rich-editor .toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: rgba(0,0,0,0.05);
+  padding: 8px;
+  border-radius: 6px 6px 0 0;
+}
+
+.rich-editor .toolbar button {
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  background: white;
+  color: black;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.rich-editor .toolbar button:hover { background: black; color: white; }
+
+.rich-editor .toolbar button.active {
+  background: #111;
+  color: white;
+  border-color: #111;
+}
+
+.rich-editor .editor { background: white; color: #111; }
+
+.text-editor-container { max-width: 1000px; width: 100%; margin: 0 auto; }
+
+/* Force LTR and prevent transforms that could mirror text */
+.rich-editor .editor {
+  direction: ltr;
+  unicode-bidi: isolate;
+  transform: none !important;
+  -webkit-transform: none !important;
+  -ms-transform: none !important;
+}
+
+.navbar {
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 150px;
+		height: 100vh;
+		background: rgba(0, 0, 0, 0.4);
+		border-right: 3px solid var(--accent-color);
+		box-shadow: 0 0 20px var(--accent-color);
+		z-index: 1000;
+		backdrop-filter: blur(5px);
+		transition: transform 0.3s ease;
+		transform: translateX(0);
+}
+
+.navbar.hidden {
+		transform: translateX(-100%);
+}
+
+.nav-toggle {
+		position: fixed;
+		top: 15px;
+		left: 15px;
+		background: var(--accent-color);
+		color: var(--text-color);
+		border: none;
+		padding: 10px 15px;
+		font-size: 22px;
+		font-family: 'StarJedi';
+		cursor: pointer;
+		box-shadow: 0 0 15px var(--glow-color);
+		z-index: 1100;
+		transition: background 0.3s, transform 0.3s;
+}
+
+#nav-toggle:hover {
+		background: var(--glow-color);
+		transform: scale(1.1);
+}
+
+.navbar .logout-link {
+		display: block;
+		width: 100%;
+		padding: 30px;
+		box-sizing: border-box;
+		color: var(--text-color);
+		text-decoration: none;
+		background: transparent;
+		border: none;
+		text-align: center;
+		cursor: pointer;
+		transition: background 0.3s, text-shadow 0.3s;
+}
+
+.navbar .logout-link:hover {
+		background: rgba(255, 255, 255, 0.1);
+		text-shadow: 0 0 10px var(--glow-color);
+}
+
+.navbar ul {
+		list-style: none;
+		padding: 0;
+		margin-left: 2px;
+}
+
+.navbar button {
+		position: relative;
+		width: 100%;
+		background: transparent;
+		border: none;
+		color: var(--text-color);
+		font-size: 18px;
+		padding: 10px;
+		cursor: pointer;
+		text-align: left;
+		transition: background 0.3s, text-shadow 0.3s;
+}
+
+.navbar button::after {
+	content: '';
+	position: absolute;
+	top: -10px;
+	bottom: -10px;
+	left: -10px;
+	right: -10px;
+}
+
+.navbar button:hover {
+		background: rgba(255, 255, 255, 0.1);
+		text-shadow: 0 0 10px var(--glow-color);
+}
+
+.navbar ul li:first-child {
+		margin-top: 70px;
+}
+
+.navbar ul li {
+		margin: 0;
+		text-align: center;
+}
+
+.navbar ul li a {
+		display: block;
+		width: 100%;
+		padding: 30px;
+		box-sizing: border-box;
+		color: var(--text-color);
+		text-decoration: none;
+		transition: background 0.3s, text-shadow 0.3s;
+}
+
+.navbar ul li a:hover {
+		background: rgba(255, 255, 255, 0.1);
+		text-shadow: 0 0 10px var(--glow-color);
+}

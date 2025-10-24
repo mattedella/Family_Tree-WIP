@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .node { fill: #1f77b4; stroke: #0b486b; stroke-width: 2px; }
+      .node-label { font: 16px "Segoe UI", Roboto, Arial; fill: #ffffff; pointer-events: none; font-weight: 600; }
+      .text-secondary { font: 13px "Segoe UI", Roboto, Arial; fill: #222; }
+      .link { stroke: #555; stroke-width: 2px; fill: none; stroke-linecap: round; }
+      .group-title { font: 14px "Segoe UI", Roboto, Arial; fill: #333; font-weight: 700; }
+    ]]></style>
+  </defs>
+ 
+  <!-- Root (livello 0) -->
+  <g id="root">
+    <line x1="500" y1="172" x2="500" y2="232" class="link"/>
+    <circle cx="500" cy="172" r="28" class="node"/>
+  </g>
+
+  <!-- Livello 1 -->
+  <!-- links -->
+  <line x1="500" y1="200" x2="320" y2="290" class="link"/>
+  <line x1="500" y1="200" x2="500" y2="290" class="link"/>
+  <line x1="500" y1="200" x2="680" y2="290" class="link"/>
+
+  <!-- nodes -->
+  <g transform="translate(320,290)">
+    <circle cx="0" cy="0" r="26" class="node"/>
+  </g>
+
+  <g transform="translate(500,290)">
+    <circle cx="0" cy="0" r="26" class="node"/>
+  </g>
+
+  <g transform="translate(680,290)">
+    <circle cx="0" cy="0" r="26" class="node"/>
+  </g>
+
+  <!-- Livello 2 (sotto-rami di A) -->
+  <line x1="320" y1="316" x2="220" y2="400" class="link"/>
+  <line x1="320" y1="316" x2="320" y2="400" class="link"/>
+
+  <g transform="translate(220,400)">
+    <rect x="-46" y="-18" rx="8" ry="8" width="92" height="36" fill="#ff7f0e" stroke="#8a3f00" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(320,400)">
+    <rect x="-46" y="-18" rx="8" ry="8" width="92" height="36" fill="#ff7f0e" stroke="#8a3f00" stroke-width="1.5"/>
+  </g>
+
+  <!-- Livello 2 (sotto-rami di B) -->
+  <line x1="500" y1="316" x2="450" y2="400" class="link"/>
+  <line x1="500" y1="316" x2="550" y2="400" class="link"/>
+
+  <g transform="translate(450,400)">
+    <rect x="-46" y="-18" rx="8" ry="8" width="92" height="36" fill="#2ca02c" stroke="#0e5a0e" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(550,400)">
+    <rect x="-46" y="-18" rx="8" ry="8" width="92" height="36" fill="#2ca02c" stroke="#0e5a0e" stroke-width="1.5"/>
+  </g>
+
+  <!-- Livello 2 (sotto-rami di C) -->
+  <line x1="680" y1="316" x2="680" y2="400" class="link"/>
+  <line x1="680" y1="316" x2="780" y2="400" class="link"/>
+
+  <g transform="translate(680,400)">
+    <rect x="-46" y="-18" rx="8" ry="8" width="92" height="36" fill="#d62728" stroke="#700d0d" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(780,400)">
+    <rect x="-46" y="-18" rx="8" ry="8" width="92" height="36" fill="#d62728" stroke="#700d0d" stroke-width="1.5"/>
+  </g>
+</svg>
